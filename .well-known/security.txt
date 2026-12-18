@@ -1,4 +1,4 @@
-Contact: mailto:charlesboswell@boswelldigitalsolutions.com
+Contact: mailto:Charles@bds-digitalsolutions.com
 Policy: https://bds-digitalsolutions.com/security.html
 Preferred-Languages: en
 Canonical: https://bds-digitalsolutions.com/.well-known/security.txt

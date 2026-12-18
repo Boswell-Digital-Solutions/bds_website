@@ -420,7 +420,7 @@ function mount() {
           : error instanceof Error
             ? error.message
             : "Your message could not be sent.";
-      setFormStatus("error", `${message} You can also email contact@boswelldigitalsolutions.com.`);
+      setFormStatus("error", `${message} You can also email support@bds-digitalsolutions.com.`);
     } finally {
       clearTimeout(timer);
       setSubmitting(false);

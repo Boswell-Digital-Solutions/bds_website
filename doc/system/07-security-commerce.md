@@ -55,9 +55,15 @@ The canonical public website is `https://bds-digitalsolutions.com`
 it. The in-code host allowlist (`DEFAULT_ALLOWED_HOSTS`), the origin fallback in
 `server/security/http.ts`, and `render.yaml` `BDS_ALLOWED_HOSTS` name the same host.
 
-Business email stays on `boswelldigitalsolutions.com`
-(`charlesboswell@boswelldigitalsolutions.com`). Mailbox addresses are not website
-URLs and are not rewritten.
+Public email uses the website domain. Both addresses are aliases of the main
+mailbox (operator, 2026-12-17, chat):
+
+- `Charles@bds-digitalsolutions.com`: the business email on every public page
+  (contact, media, security, `security.txt`, legal pages).
+- `support@bds-digitalsolutions.com`: customer questions only (refund requests,
+  the support HUD fallback, the customer-support line on the contact page).
+
+Mailbox addresses are not website URLs.
 
 `tools/qc/canonical-domain.ts` (part of `bun run qc:security` and CI) fails on any
 former-domain web host in the repository outside `docs/`, and exempts `@`-prefixed
