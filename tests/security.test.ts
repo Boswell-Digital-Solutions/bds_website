@@ -480,6 +480,7 @@ describe("sales launch switch: under-construction page", () => {
     "/", "/index.html", "/about.html", "/founder.html", "/services.html", "/forge.html",
     "/meet-smith.html", "/architecture.html", "/security.html", "/contact.html",
     "/media", "/media/", "/media.html", "/white-papers/", "/legal/terms.html", "/legal/refund.html",
+    "/lexington.html",
     "/robots.txt", "/sitemap.xml", "/.well-known/security.txt", "/src/js/site.js",
   ];
 

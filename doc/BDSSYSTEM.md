@@ -322,6 +322,7 @@ bds_website/
 ├── out/
 │   └── stateforge.evidence.bundle.json
 ├── index.html
+├── lexington.html          # Lexington local landing page
 ├── login.html
 ├── media.html              # Media Center (BDS-WEB-PR-v0.1)
 ├── pricing.html
@@ -429,6 +430,7 @@ bds_website/
 | Homepage | `index.html` | Primary authored page; most complete experience |
 | Products | `products.html` | Live product-entry page for applications. **Under construction while `SALES_OPEN` is `false`.** |
 | Services | `services.html` | Live services-entry page |
+| Lexington | `lexington.html` | Local landing page: websites and practical AI help for Lexington and Central Kentucky businesses. Linked from Services, the homepage Company footer group and the sitemap. Not in the main navigation. Served through the `server/security/publication.ts` allowlist. States no prices, clients or results. |
 | Forge | `forge.html` | Live platform overview page |
 | Meet SMITH | `meet-smith.html` | Live SMITH explainer framing it as the continuous authority HUD |
 | Architecture | `architecture.html` | Live public architecture explainer with Mermaid layered-system diagram |

@@ -43,6 +43,7 @@ const PUBLIC_ROUTES = new Map([
   ["/legal/privacy.html", "legal/privacy.html"],
   ["/legal/refund.html", "legal/refund.html"],
   ["/legal/terms.html", "legal/terms.html"],
+  ["/lexington.html", "lexington.html"],
   ["/login.html", "login.html"],
   ["/media", "media.html"],
   ["/media/", "media.html"],
