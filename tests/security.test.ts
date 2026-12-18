@@ -111,7 +111,7 @@ describe("Media Center navigation (BDS-WEB-PR-v0.1 CP2)", () => {
   test("the Media Center keeps its canonical and the business email", () => {
     const html = readFileSync(join(repo, "media.html"), "utf8");
     expect(html).toContain('<link rel="canonical" href="https://bds-digitalsolutions.com/media">');
-    expect(html).toContain("mailto:charlesboswell@boswelldigitalsolutions.com");
+    expect(html).toContain("mailto:Charles@bds-digitalsolutions.com");
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
   });
 });
