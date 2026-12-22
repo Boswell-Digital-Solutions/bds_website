@@ -28,7 +28,8 @@ if (menuToggle instanceof HTMLButtonElement && mainNav instanceof HTMLElement) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 768) {
+    // Same breakpoint as the collapsed menu in src/styles/header.css.
+    if (window.innerWidth > 1160) {
       setOpenState(false);
     }
   });

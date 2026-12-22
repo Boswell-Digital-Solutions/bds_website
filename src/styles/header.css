@@ -31,6 +31,7 @@
   font-size: var(--fs-body-lg);
   color: var(--text-primary);
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .site-header__logo-img {
@@ -110,7 +111,8 @@
   height: 24px;
 }
 
-@media (max-width: 768px) {
+/* Ten links plus the wordmark need about 1120px, so collapse before they crowd. */
+@media (max-width: 1160px) {
   .site-header__nav {
     display: none;
     position: absolute;
