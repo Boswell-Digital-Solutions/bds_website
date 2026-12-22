@@ -16,6 +16,25 @@ if (form instanceof HTMLFormElement) {
     statusElement.textContent = message;
   };
 
+  // The form still holds the visitor's words when a send fails. Offer them as a
+  // ready-to-send email so nobody has to type the message twice.
+  const offerEmail = (reason, payload) => {
+    if (!fallbackEmail || !(statusElement instanceof HTMLElement)) {
+      setStatus("error", `${reason} Email the business address on this page instead.`);
+      return;
+    }
+
+    const subject = `Website request: ${payload.reason || "General"}`;
+    const body = `${payload.message}\n\n${payload.name}\n${payload.email}`;
+    const link = document.createElement("a");
+    link.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    link.textContent = "Open it as an email";
+    link.style.textDecoration = "underline";
+
+    setStatus("error", `${reason} Your message is still here. `);
+    statusElement.append(link, `, already filled in, or write to ${fallbackEmail}.`);
+  };
+
   const setSubmitting = (submitting) => {
     if (!(submitButton instanceof HTMLButtonElement)) {
       return;
@@ -23,22 +42,6 @@ if (form instanceof HTMLFormElement) {
 
     submitButton.disabled = submitting;
     submitButton.textContent = submitting ? "Sending..." : "Send Request";
-  };
-
-  const parseError = async (response) => {
-    try {
-      const payload = await response.json();
-      if (typeof payload?.message === "string" && payload.message.trim()) {
-        return payload.message.trim();
-      }
-      if (typeof payload?.error === "string" && payload.error.trim()) {
-        return payload.error.trim();
-      }
-    } catch {
-      // Fall through to generic message.
-    }
-
-    return `Request failed: ${response.status} ${response.statusText}`;
   };
 
   form.addEventListener("submit", async (event) => {
@@ -88,7 +91,7 @@ if (form instanceof HTMLFormElement) {
     const timer = window.setTimeout(() => controller.abort(), timeoutMs);
 
     setSubmitting(true);
-    setStatus("pending", "Sending request to the BDS intake service...");
+    setStatus("pending", "Sending your message...");
 
     try {
       const response = await fetch(intakeUrl, {
@@ -102,22 +105,18 @@ if (form instanceof HTMLFormElement) {
       });
 
       if (!response.ok) {
-        throw new Error(await parseError(response));
+        throw new Error(`Intake responded ${response.status}`);
       }
 
       form.reset();
       setStatus("success", "Request received. BDS will review the submission and follow up by email.");
     } catch (error) {
-      const message =
-        error instanceof Error && error.name === "AbortError"
-          ? "The intake service timed out after 8 seconds."
-          : error instanceof Error
-            ? error.message
-            : "The request could not be sent.";
-
-      setStatus(
-        "error",
-        `${message} If needed, email ${fallbackEmail || "the business address on this page"}.`
+      const timedOut = error instanceof Error && error.name === "AbortError";
+      offerEmail(
+        timedOut
+          ? "The online form took too long to respond, so your message may not have gone through."
+          : "The online form could not send your message.",
+        payload
       );
     } finally {
       clearTimeout(timer);

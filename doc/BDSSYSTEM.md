@@ -345,6 +345,8 @@ bds_website/
 ├── src/
 │   ├── assets/images/
 │   │   ├── bds-logo.png
+│   │   ├── bds-logo.svg
+│   │   ├── bds-social.png
 │   │   ├── products/
 │   │   │   ├── AuthorForge.webp
 │   │   │   └── VibeForge.webp
