@@ -73,7 +73,8 @@ to that list in the same reviewed change.
 | File | Subject | Format | Disposition |
 |------|---------|--------|-------------|
 | `bds/bds-seal-500.webp` | Canonical BDS company seal | WebP, 500 × 500, transparent | APPROVED_EDITORIAL; web resolution. The source is the operator-supplied seal reference. A higher-resolution original is pending. |
-| `bds/bds-wordmark-728x308.webp` | BDS wordmark | WebP, 728 × 308, black background | APPROVED_EDITORIAL |
+| `bds/bds-wordmark-navy.svg`, `bds/bds-wordmark-navy-2400.png` | BDS wordmark for light backgrounds | SVG, and PNG 2400 × 998; transparent | APPROVED_EDITORIAL |
+| `bds/bds-wordmark-white.svg`, `bds/bds-wordmark-white-2400.png` | BDS wordmark for dark backgrounds | SVG, and PNG 2400 × 998; transparent | APPROVED_EDITORIAL |
 | `founder/charles-boswell-portrait-2189x2468.webp` | Founder portrait | WebP, 2189 × 2468; EXIF/XMP removed, pixels unchanged | APPROVED_EDITORIAL |
 | `authorforge/authorforge-artwork-1024.webp` | AuthorForge artwork | WebP, 1024 × 1024 | APPROVED_EDITORIAL; must be described as in development |
 | `*-thumb-320.webp` | Page previews of the seal and portrait | WebP, 320 px wide | APPROVED_WEB_ONLY (not offered for download) |

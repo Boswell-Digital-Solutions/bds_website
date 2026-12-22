@@ -407,7 +407,10 @@ describe("press assets (BDS-WEB-PR-v0.1 CP3)", () => {
     "authorforge/authorforge-artwork-1024.webp",
     "bds/bds-seal-500.webp",
     "bds/bds-seal-thumb-320.webp",
-    "bds/bds-wordmark-728x308.webp",
+    "bds/bds-wordmark-navy-2400.png",
+    "bds/bds-wordmark-navy.svg",
+    "bds/bds-wordmark-white-2400.png",
+    "bds/bds-wordmark-white.svg",
     "founder/charles-boswell-portrait-2189x2468.webp",
     "founder/charles-boswell-portrait-thumb-320.webp",
   ];
