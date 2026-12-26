@@ -438,7 +438,7 @@ bds_website/
 | Lexington | `lexington.html` | Local landing page: websites and practical AI help for Lexington and Central Kentucky businesses. Linked from Services, the homepage Company footer group and the sitemap. Not in the main navigation. Served through the `server/security/publication.ts` allowlist. States no prices, clients or results. |
 | Forge | `forge.html` | Live platform overview page |
 | Meet SMITH | `meet-smith.html` | Live SMITH explainer framing it as the continuous authority HUD |
-| Architecture | `architecture.html` | Live public architecture explainer with Mermaid layered-system diagram |
+| Architecture | `architecture.html` | Live public architecture explainer with an HTML and CSS layered-system diagram |
 | White Papers | `white-papers/index.html` | Live public research archive with dated metadata and archive-style paper indexing |
 | Store | `store.html` | Live licensing surface; Pro lane links to `pricing.html`. **Under construction while `SALES_OPEN` is `false`.** |
 | Pricing | `pricing.html` | Live catalog + Stripe Checkout start (ForgeCustomer). **Under construction while `SALES_OPEN` is `false`.** |

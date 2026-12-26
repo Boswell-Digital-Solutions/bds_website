@@ -24,11 +24,11 @@
   <meta name="twitter:description" content="How BDS designs governance-first systems for clarity, control, and long-term reliability.">
   <meta name="twitter:image" content="https://bds-digitalsolutions.com/src/assets/images/bds-social.png">
 
-  <link rel="stylesheet" href="/v/8a38cfc01535/src/styles/global.css">
-  <link rel="stylesheet" href="/v/8a38cfc01535/src/styles/header.css">
-  <link rel="stylesheet" href="/v/8a38cfc01535/src/styles/footer.css">
-  <link rel="stylesheet" href="/v/8a38cfc01535/src/styles/hud.css">
-  <link rel="stylesheet" href="/v/8a38cfc01535/src/styles/pages/site-pages.css">
+  <link rel="stylesheet" href="/v/170bb7a526c5/src/styles/global.css">
+  <link rel="stylesheet" href="/v/170bb7a526c5/src/styles/header.css">
+  <link rel="stylesheet" href="/v/170bb7a526c5/src/styles/footer.css">
+  <link rel="stylesheet" href="/v/170bb7a526c5/src/styles/hud.css">
+  <link rel="stylesheet" href="/v/170bb7a526c5/src/styles/pages/site-pages.css">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -107,16 +107,25 @@
           <h2 id="architecture-layered-heading">Layered Architecture</h2>
           <p>Architecture is treated as a first-class constraint. Each layer has a clear responsibility, and boundaries are enforced to keep systems predictable and maintainable as capabilities evolve.</p>
         </div>
-        <div class="page-diagram" tabindex="0" role="region" aria-label="Layered system diagram (scrollable)">
-          <pre class="mermaid">flowchart TD
-    UI["Interface Layer\nWeb / Desktop / API"]
-    INT["Intelligence Layer\nModel routing / inference"]
-    DATA["Data Layer\nStructured contracts / provenance"]
-    INFRA["Infrastructure Layer\nCompute / storage / security"]
-
-    UI --> INT
-    INT --> DATA
-    DATA --> INFRA</pre>
+        <div class="page-diagram">
+          <ol class="page-layers" role="list" aria-label="System layers, from top to bottom">
+            <li class="page-layers__item">
+              <span class="page-layers__name">Interface Layer</span>
+              <span class="page-layers__detail">Web / Desktop / API</span>
+            </li>
+            <li class="page-layers__item">
+              <span class="page-layers__name">Intelligence Layer</span>
+              <span class="page-layers__detail">Model routing / inference</span>
+            </li>
+            <li class="page-layers__item">
+              <span class="page-layers__name">Data Layer</span>
+              <span class="page-layers__detail">Structured contracts / provenance</span>
+            </li>
+            <li class="page-layers__item">
+              <span class="page-layers__name">Infrastructure Layer</span>
+              <span class="page-layers__detail">Compute / storage / security</span>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -174,7 +183,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/v/8a38cfc01535/src/js/site.js"></script>
-  <script type="module" src="/v/8a38cfc01535/src/js/mermaid-render.js"></script>
+  <script type="module" src="/v/170bb7a526c5/src/js/site.js"></script>
 </body>
 </html>

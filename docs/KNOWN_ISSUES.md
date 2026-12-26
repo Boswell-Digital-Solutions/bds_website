@@ -196,8 +196,9 @@ New observations go below this heading or into existing linked entries. Setup ob
 
 - **Status**: Open (from this entry's Disposition line).
 - Found: 2026-12-25, with KI-BDS-20261225-001.
-- Evidence (Lighthouse, local server): `architecture.html` scores 96 for Best Practices. `src/js/mermaid-render.js` imports Mermaid from `cdn.jsdelivr.net`, which `script-src 'self'` does not allow.
+- Evidence (Lighthouse, local server): `architecture.html` scored 96 for Best Practices. `src/js/mermaid-render.js` imported Mermaid from `cdn.jsdelivr.net`, which `script-src 'self'` does not allow.
+- Fixed in the same pull request: an HTML and CSS diagram replaces Mermaid on `architecture.html`, and `src/js/mermaid-render.js` is removed. The test in `tests/headers.test.ts` now allows no third-party script.
 - Evidence (source): `authorforge.html`, `authorforge-cost-comparison.html` and `authorforge-founder.html` contain a `<style>` block. `src/js/forge/account.js` writes a `style` attribute for the usage bar. `SALES_OPEN` is `false`, so visitors do not receive these pages now.
-- Impact: if the policy is enforced as it is, the architecture diagrams, the AuthorForge accent colors and the usage bar stop working.
-- Fix: self-host Mermaid, or replace the diagrams with static SVG files. Mermaid also adds inline styles to its diagrams, so self-hosting alone is not sufficient. Move the `<style>` blocks to a style sheet. Set the usage bar width through the DOM `style` property.
+- Impact: if the policy is enforced as it is, the AuthorForge accent colors and the usage bar stop working.
+- Fix: move the `<style>` blocks to a style sheet. Set the usage bar width through the DOM `style` property.
 - Disposition: **open**. Owner: Charles Boswell.

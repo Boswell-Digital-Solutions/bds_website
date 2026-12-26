@@ -22,13 +22,8 @@ function* walk(dir: string, accept: (path: string) => boolean): Generator<string
   }
 }
 
-// Known remaining third-party script, tracked so no new one slips in. It blocks
-// enforcing script-src 'self' on architecture.html until it is self-hosted too.
-// It is not on any login, account, or checkout page.
-const KNOWN_THIRD_PARTY_SCRIPTS = ["src/js/mermaid-render.js"];
-
 describe("self-hosted scripts", () => {
-  test("no page or script imports code from a third-party origin beyond the tracked exception", () => {
+  test("no page or script imports code from a third-party origin", () => {
     const offenders: string[] = [];
     for (const file of walk(root, (path) => /\.(html|js)$/.test(path))) {
       const text = readFileSync(file, "utf8");
@@ -37,7 +32,7 @@ describe("self-hosted scripts", () => {
         offenders.push(file.slice(root.length + 1));
       }
     }
-    expect(offenders.sort()).toEqual(KNOWN_THIRD_PARTY_SCRIPTS);
+    expect(offenders).toEqual([]);
   });
 
   test("auth, account, and checkout code loads nothing from a third-party origin", () => {
