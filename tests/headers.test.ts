@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 import { buildCsp, securityHeaders, supabaseConnectOrigin } from "../server/security/http.ts";
+import { resolvePublicFile } from "../server/security/publication.ts";
 
 const root = join(import.meta.dir, "..");
 const savedEnv = { ...process.env };
@@ -54,7 +55,36 @@ describe("self-hosted scripts", () => {
   });
 });
 
+describe("self-hosted fonts", () => {
+  const globalCss = readFileSync(join(root, "src/styles/global.css"), "utf8");
+
+  test("no page, style sheet, or script loads Google Fonts", () => {
+    const offenders: string[] = [];
+    for (const file of walk(root, (path) => /\.(html|css|js|ts)$/.test(path))) {
+      if (/fonts\.(?:googleapis|gstatic)\.com/.test(readFileSync(file, "utf8"))) {
+        offenders.push(file.slice(root.length + 1));
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  test("every @font-face URL resolves to a public woff2 file", () => {
+    const urls = [...globalCss.matchAll(/url\('([^']+)'\) format\('woff2'\)/g)].map((match) => match[1]);
+    expect(urls.length).toBe(9);
+    for (const url of urls) {
+      const file = resolvePublicFile(root, url);
+      expect(file.contentType).toBe("font/woff2");
+      expect(readFileSync(file.absolutePath).subarray(0, 4).toString("latin1")).toBe("wOF2");
+    }
+  });
+});
+
 describe("content security policy", () => {
+  test("omits upgrade-insecure-requests while the policy is report-only", () => {
+    expect(securityHeaders()).toHaveProperty("content-security-policy-report-only");
+    expect(buildCsp(null)).not.toContain("upgrade-insecure-requests");
+  });
+
   test("allows scripts from this origin only", () => {
     expect(buildCsp("https://example.supabase.co")).toContain("script-src 'self';");
   });

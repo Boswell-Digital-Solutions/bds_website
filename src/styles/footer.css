@@ -25,6 +25,12 @@
   max-width: 280px;
 }
 
+.site-footer__brand-logo img {
+  height: 24px;
+  width: auto;
+  margin-bottom: var(--space-1);
+}
+
 .site-footer__brand-name {
   font-family: var(--font-heading);
   font-size: var(--fs-body-lg);

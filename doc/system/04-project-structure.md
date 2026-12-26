@@ -53,6 +53,7 @@ bds_website/
 │   ├── refund.html
 │   └── terms.html
 ├── src/
+│   ├── assets/fonts/
 │   ├── assets/images/
 │   │   ├── bds-logo.png
 │   │   ├── bds-logo.svg
@@ -117,6 +118,7 @@ bds_website/
 - `src/js/` holds the small shared/browser-side behaviors for navigation and contact-form submission.
 - `src/js/forge/` holds the ForgeCustomer customer-surface client (auth, BFF calls, account/checkout/deletion controllers).
 - `server/forge.ts` is the server-side BFF proxy to ForgeCustomer, wired into `dev-server.ts`.
+- `src/assets/fonts/` holds the self-hosted DM Sans and Source Sans 3 files and their OFL licenses.
 - `src/assets/images/site/` holds shared public-page imagery such as the founder portrait and SMITH icon.
 - `docs/` contains planning and reference material that informed the implementation.
 - `white-papers/` holds the public white-paper landing page plus the current downloadable paper files.
