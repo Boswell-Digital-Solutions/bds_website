@@ -1,3 +1,9 @@
+/* AuthorForge accent. Only the AuthorForge pages load this style sheet. */
+:root {
+  --accent: #d88a2d;
+  --accentSoft: rgba(216, 138, 45, 0.22);
+}
+
 /* ============================================================
    Product Detail Pages
    ============================================================ */

@@ -300,22 +300,62 @@
   border: 1px solid var(--border-divider);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.035);
-  overflow-x: auto;
 }
 
-pre.mermaid,
-.mermaid {
-  margin: 0;
-  min-width: 640px;
+.page-layers {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.page-layers__item {
+  position: relative;
+  width: min(100%, 22rem);
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  text-align: center;
+}
+
+/* Arrow to the next layer, drawn in the 2.5rem gap. */
+.page-layers__item:not(:last-child)::before,
+.page-layers__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.page-layers__item:not(:last-child)::before {
+  width: 2px;
+  height: 1.2rem;
+  background: var(--accent);
+}
+
+.page-layers__item:not(:last-child)::after {
+  top: calc(100% + 1.5rem);
+  border: 0.4rem solid transparent;
+  border-top: 0.55rem solid var(--accent);
+  border-bottom: 0;
+}
+
+.page-layers__name,
+.page-layers__detail {
+  display: block;
+}
+
+.page-layers__name {
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
 }
 
-pre.mermaid {
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-family: ui-monospace, SFMono-Regular, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
-  font-size: 0.95rem;
-  line-height: 1.6;
+.page-layers__detail {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
 }
 
 .page-flow-line {
@@ -683,10 +723,5 @@ pre.mermaid {
 
   .page-hero__lede {
     font-size: var(--fs-body);
-  }
-
-  pre.mermaid,
-  .mermaid {
-    min-width: 560px;
   }
 }

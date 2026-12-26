@@ -51,6 +51,9 @@ export function supabaseConnectOrigin(raw = process.env.SUPABASE_URL): string | 
   }
 }
 
+/** Sent as Content-Security-Policy-Report-Only. Do not add upgrade-insecure-requests
+ *  here: browsers ignore it in a report-only policy and log a console error on every
+ *  page. Add it when the policy is enforced. */
 export function buildCsp(supabaseOrigin = supabaseConnectOrigin()): string {
   const connect = supabaseOrigin ? `connect-src 'self' ${supabaseOrigin}` : "connect-src 'self'";
   return [
@@ -67,7 +70,6 @@ export function buildCsp(supabaseOrigin = supabaseConnectOrigin()): string {
     connect,
     "manifest-src 'self'",
     "worker-src 'self'",
-    "upgrade-insecure-requests",
     "report-uri /api/security/csp-report",
     "report-to bds-csp",
   ].join("; ");

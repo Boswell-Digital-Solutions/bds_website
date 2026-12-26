@@ -241,8 +241,8 @@ The repo now follows the standard Forge modular doc pattern:
 |------|------------|-------|
 | Public pages | HTML5 | Static multi-page site |
 | Styling | CSS | Shared tokens plus page-specific styles |
-| Interaction | Vanilla JavaScript | Shared `src/js/site.js`, homepage HUD inline script, plus `src/js/forge/*` ES modules for the account surface |
-| Auth | Supabase JS (CDN ESM) | Client-side login; access token forwarded to the BFF |
+| Interaction | Vanilla JavaScript | Shared `src/js/site.js`, which imports the HUD (`src/js/hud.js`), plus `src/js/forge/*` ES modules for the account surface |
+| Auth | Supabase JS (vendored in `src/js/vendor/`) | Client-side login; access token forwarded to the BFF |
 | Customer/commerce API | ForgeCustomer (Rust/Axum) | Reached only through the server-side BFF proxy `server/forge.ts` (see §9) |
 | Dev server / BFF | Bun + local TypeScript server | `bun run dev` executes `dev-server.ts`, which also serves `/api/forge/*` and `/api/public-config` |
 | Package manager | Bun | Minimal `package.json`; no client bundler (modules load directly) |
@@ -251,8 +251,9 @@ The repo now follows the standard Forge modular doc pattern:
 
 | Concern | Implementation |
 |--------|----------------|
-| Heading font | `DM Sans` |
-| Body font | `Source Sans 3` |
+| Heading font | `DM Sans`, self-hosted in `src/assets/fonts/` |
+| Body font | `Source Sans 3`, self-hosted in `src/assets/fonts/` |
+| Font loading | `@font-face` rules in `src/styles/global.css`; no request goes to Google Fonts |
 | Token source | `src/styles/tokens.css` |
 | Shared layout styles | `src/styles/global.css`, `header.css`, `footer.css`, `hud.css` |
 | Homepage styles | `src/styles/pages/home.css` |
@@ -343,6 +344,7 @@ bds_website/
 │   ├── refund.html
 │   └── terms.html
 ├── src/
+│   ├── assets/fonts/
 │   ├── assets/images/
 │   │   ├── bds-logo.png
 │   │   ├── bds-logo.svg
@@ -407,6 +409,7 @@ bds_website/
 - `src/js/` holds the small shared/browser-side behaviors for navigation and contact-form submission.
 - `src/js/forge/` holds the ForgeCustomer customer-surface client (auth, BFF calls, account/checkout/deletion controllers).
 - `server/forge.ts` is the server-side BFF proxy to ForgeCustomer, wired into `dev-server.ts`.
+- `src/assets/fonts/` holds the self-hosted DM Sans and Source Sans 3 files and their OFL licenses.
 - `src/assets/images/site/` holds shared public-page imagery such as the founder portrait and SMITH icon.
 - `docs/` contains planning and reference material that informed the implementation.
 - `white-papers/` holds the public white-paper landing page plus the current downloadable paper files.
@@ -435,7 +438,7 @@ bds_website/
 | Lexington | `lexington.html` | Local landing page: websites and practical AI help for Lexington and Central Kentucky businesses. Linked from Services, the homepage Company footer group and the sitemap. Not in the main navigation. Served through the `server/security/publication.ts` allowlist. States no prices, clients or results. |
 | Forge | `forge.html` | Live platform overview page |
 | Meet SMITH | `meet-smith.html` | Live SMITH explainer framing it as the continuous authority HUD |
-| Architecture | `architecture.html` | Live public architecture explainer with Mermaid layered-system diagram |
+| Architecture | `architecture.html` | Live public architecture explainer with an HTML and CSS layered-system diagram |
 | White Papers | `white-papers/index.html` | Live public research archive with dated metadata and archive-style paper indexing |
 | Store | `store.html` | Live licensing surface; Pro lane links to `pricing.html`. **Under construction while `SALES_OPEN` is `false`.** |
 | Pricing | `pricing.html` | Live catalog + Stripe Checkout start (ForgeCustomer). **Under construction while `SALES_OPEN` is `false`.** |
@@ -739,6 +742,17 @@ former-domain web host in the repository outside `docs/`, and exempts `@`-prefix
 mailbox values.
 
 Login reuses Supabase; ForgeCustomer validates JWTs from the same project.
+
+## Content Security Policy
+
+`buildCsp()` in `server/security/http.ts` builds the policy. The server sends it as
+`Content-Security-Policy-Report-Only`, so the browser reports a violation but blocks nothing.
+Fonts, styles and scripts are allowed only from this origin.
+Do not write a `<style>` block or a `style` attribute in a page or a script. A script can set
+`element.style`. `tests/headers.test.ts` checks this.
+
+`upgrade-insecure-requests` is not in the policy. Browsers ignore it in a report-only
+policy and log a console error. Add it when the policy is enforced.
 
 ## Still Documentation, Not Code
 

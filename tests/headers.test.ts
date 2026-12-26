@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 import { buildCsp, securityHeaders, supabaseConnectOrigin } from "../server/security/http.ts";
+import { resolvePublicFile } from "../server/security/publication.ts";
 
 const root = join(import.meta.dir, "..");
 const savedEnv = { ...process.env };
@@ -21,13 +22,8 @@ function* walk(dir: string, accept: (path: string) => boolean): Generator<string
   }
 }
 
-// Known remaining third-party script, tracked so no new one slips in. It blocks
-// enforcing script-src 'self' on architecture.html until it is self-hosted too.
-// It is not on any login, account, or checkout page.
-const KNOWN_THIRD_PARTY_SCRIPTS = ["src/js/mermaid-render.js"];
-
 describe("self-hosted scripts", () => {
-  test("no page or script imports code from a third-party origin beyond the tracked exception", () => {
+  test("no page or script imports code from a third-party origin", () => {
     const offenders: string[] = [];
     for (const file of walk(root, (path) => /\.(html|js)$/.test(path))) {
       const text = readFileSync(file, "utf8");
@@ -36,7 +32,7 @@ describe("self-hosted scripts", () => {
         offenders.push(file.slice(root.length + 1));
       }
     }
-    expect(offenders.sort()).toEqual(KNOWN_THIRD_PARTY_SCRIPTS);
+    expect(offenders).toEqual([]);
   });
 
   test("auth, account, and checkout code loads nothing from a third-party origin", () => {
@@ -54,7 +50,48 @@ describe("self-hosted scripts", () => {
   });
 });
 
+describe("self-hosted fonts", () => {
+  const globalCss = readFileSync(join(root, "src/styles/global.css"), "utf8");
+
+  test("no page, style sheet, or script loads Google Fonts", () => {
+    const offenders: string[] = [];
+    for (const file of walk(root, (path) => /\.(html|css|js|ts)$/.test(path))) {
+      if (/fonts\.(?:googleapis|gstatic)\.com/.test(readFileSync(file, "utf8"))) {
+        offenders.push(file.slice(root.length + 1));
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  test("every @font-face URL resolves to a public woff2 file", () => {
+    const urls = [...globalCss.matchAll(/url\('([^']+)'\) format\('woff2'\)/g)].map((match) => match[1]);
+    expect(urls.length).toBe(9);
+    for (const url of urls) {
+      const file = resolvePublicFile(root, url);
+      expect(file.contentType).toBe("font/woff2");
+      expect(readFileSync(file.absolutePath).subarray(0, 4).toString("latin1")).toBe("wOF2");
+    }
+  });
+});
+
+describe("inline styles", () => {
+  test("no page or script writes a style block or style attribute", () => {
+    const offenders: string[] = [];
+    for (const file of walk(root, (path) => /\.(html|js|ts)$/.test(path) && !path.includes("/vendor/"))) {
+      if (/<style[\s>]|<[a-z][^>]*\sstyle\s*=/i.test(readFileSync(file, "utf8"))) {
+        offenders.push(file.slice(root.length + 1));
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
 describe("content security policy", () => {
+  test("omits upgrade-insecure-requests while the policy is report-only", () => {
+    expect(securityHeaders()).toHaveProperty("content-security-policy-report-only");
+    expect(buildCsp(null)).not.toContain("upgrade-insecure-requests");
+  });
+
   test("allows scripts from this origin only", () => {
     expect(buildCsp("https://example.supabase.co")).toContain("script-src 'self';");
   });
