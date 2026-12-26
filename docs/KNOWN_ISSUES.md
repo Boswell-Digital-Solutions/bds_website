@@ -185,20 +185,23 @@ New observations go below this heading or into existing linked entries. Setup ob
 
 ## KI-BDS-20261225-001: The report-only CSP logs a console error and reports Google Fonts on every page
 
-- **Status**: Open (from this entry's Disposition line).
+- **Status**: Closed 2026-12-25 (from this entry's Disposition line).
 - Found: 2026-12-25, Lighthouse 12.8.2 on `https://bds-digitalsolutions.com/` (Best Practices 93, mobile and desktop).
 - Evidence: `errors-in-console` failed because `upgrade-insecure-requests` is ignored in a report-only policy. `inspector-issues` failed because `style-src 'self'` and `font-src 'self'` do not allow the Google Fonts style sheet and files.
 - Root cause: `buildCsp()` in `server/security/http.ts` included the directive in a report-only policy. 30 pages and `src/styles/global.css` loaded the fonts from Google.
 - Fix: remove the directive until the policy is enforced. Serve DM Sans and Source Sans 3 from `src/assets/fonts/`. Move the inline styles on `index.html` and `founder.html` to style sheets. Tests in `tests/headers.test.ts` prevent a return of the directive or of Google Fonts.
-- Disposition: **open**. Owner: Charles Boswell. Close when the change is deployed and Lighthouse shows no failed Best Practices audit on the homepage.
+- Closure receipt, 2026-12-25: Forgejo PR #6 merged as `526804d`. Render deployed it at 2026-12-26T01:24:58Z. Lighthouse 12.8.2 on the deployed homepage gave 100 for Performance, Accessibility, Best Practices and SEO, mobile and desktop. The operator's own Lighthouse run showed the same four scores.
+- Disposition: **closed** 2026-12-25. Owner: Charles Boswell.
 
 ## KI-BDS-20261225-002: Remaining CSP violations block enforcement of the policy
 
-- **Status**: Open (from this entry's Disposition line).
+- **Status**: Closed 2026-12-25 (from this entry's Disposition line).
 - Found: 2026-12-25, with KI-BDS-20261225-001.
 - Evidence (Lighthouse, local server): `architecture.html` scored 96 for Best Practices. `src/js/mermaid-render.js` imported Mermaid from `cdn.jsdelivr.net`, which `script-src 'self'` does not allow.
 - Fixed in the same pull request: an HTML and CSS diagram replaces Mermaid on `architecture.html`, and `src/js/mermaid-render.js` is removed. The test in `tests/headers.test.ts` now allows no third-party script.
 - Evidence (source): `authorforge.html`, `authorforge-cost-comparison.html` and `authorforge-founder.html` contained a `<style>` block. `src/js/forge/account.js` wrote a `style` attribute for the usage bar. `SALES_OPEN` is `false`, so visitors do not receive these pages now.
 - Impact: with the policy enforced, the AuthorForge accent colors and the usage bar would stop working.
 - Fixed in the same pull request: the accent colors are in `src/styles/pages/product-detail.css`, and `account.js` sets the bar width through the DOM `style` property. A test in `tests/headers.test.ts` rejects a style block or a style attribute in a page or a script.
-- Disposition: **open**. Owner: Charles Boswell. Close when the pull request is merged.
+- Closure receipt, 2026-12-25: Forgejo PR #6 merged as `526804d`. The deployed `architecture.html` scored 100 for Best Practices. The gated pages had no violation with the policy enforced in a temporary local copy.
+- Limit: sign-in and two-factor setup were not tested with the policy enforced. Test them before you enforce the policy.
+- Disposition: **closed** 2026-12-25. Owner: Charles Boswell.
