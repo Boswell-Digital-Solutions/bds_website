@@ -431,7 +431,7 @@ async function renderUsage() {
               <strong>${escapeHtml(name)}</strong>
               <span>${escapeHtml(String(used))}${reserved ? ` (+${escapeHtml(String(reserved))} reserved)` : ""} / ${limit ? escapeHtml(String(limit)) : "∞"}</span>
             </div>
-            <div class="forge-usage__bar"><span style="width:${pct}%"></span></div>
+            <div class="forge-usage__bar"><span data-pct="${pct}"></span></div>
             <div class="forge-usage__foot">
               <span>${escapeHtml(String(remaining))} remaining</span>
               ${meter.period_key ? `<span>Period ${escapeHtml(String(meter.period_key))}</span>` : ""}
@@ -439,6 +439,10 @@ async function renderUsage() {
           </div>`;
       })
       .join("");
+    // The CSP does not allow a style attribute in markup, so set the width here.
+    for (const bar of node.querySelectorAll("[data-pct]")) {
+      bar.style.width = `${bar.dataset.pct}%`;
+    }
   } catch (error) {
     const descriptor = await handleForgeError(error);
     if (!descriptor.redirect) setSectionError(node, error);

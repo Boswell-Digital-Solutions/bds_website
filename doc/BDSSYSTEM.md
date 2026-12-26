@@ -748,6 +748,8 @@ Login reuses Supabase; ForgeCustomer validates JWTs from the same project.
 `buildCsp()` in `server/security/http.ts` builds the policy. The server sends it as
 `Content-Security-Policy-Report-Only`, so the browser reports a violation but blocks nothing.
 Fonts, styles and scripts are allowed only from this origin.
+Do not write a `<style>` block or a `style` attribute in a page or a script. A script can set
+`element.style`. `tests/headers.test.ts` checks this.
 
 `upgrade-insecure-requests` is not in the policy. Browsers ignore it in a report-only
 policy and log a console error. Add it when the policy is enforced.

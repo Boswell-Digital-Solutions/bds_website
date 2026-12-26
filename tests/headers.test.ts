@@ -74,6 +74,18 @@ describe("self-hosted fonts", () => {
   });
 });
 
+describe("inline styles", () => {
+  test("no page or script writes a style block or style attribute", () => {
+    const offenders: string[] = [];
+    for (const file of walk(root, (path) => /\.(html|js|ts)$/.test(path) && !path.includes("/vendor/"))) {
+      if (/<style[\s>]|<[a-z][^>]*\sstyle\s*=/i.test(readFileSync(file, "utf8"))) {
+        offenders.push(file.slice(root.length + 1));
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
 describe("content security policy", () => {
   test("omits upgrade-insecure-requests while the policy is report-only", () => {
     expect(securityHeaders()).toHaveProperty("content-security-policy-report-only");
